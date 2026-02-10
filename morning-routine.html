@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Start — Your Morning Routine Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a227;
+      --cream: #fdf8f3;
+      --sage: #8b9a7d;
+      --deep-navy: #1a2332;
+      --coral: #e07a5f;
+      --sky: #81b29a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--deep-navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,35,50,0.6) 0%, rgba(129,178,154,0.4) 100%),
+                  url('https://images.unsplash.com/photo-1495364141860-b0d03eccd065?w=1920') center/cover;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: white;
+      text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.95);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .sun-graphic {
+      width: 120px;
+      height: 120px;
+      margin: 2rem auto;
+      background: radial-gradient(circle at 30% 30%, #fff9e6, #ffd93d);
+      border-radius: 50%;
+      box-shadow: 0 0 60px rgba(255,217,61,0.6), inset -10px -10px 20px rgba(255,200,50,0.3);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+
+    .intro p {
+      font-size: 1.25rem;
+      color: #4a5568;
+    }
+
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 4rem;
+      color: var(--deep-navy);
+    }
+
+    .tips-grid {
+      display: grid;
+      gap: 4rem;
+    }
+
+    .tip-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+    }
+
+    .tip-card:nth-child(even) .tip-image { order: 2; }
+    .tip-card:nth-child(even) .tip-content { order: 1; }
+
+    .tip-image {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tip-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .tip-card:hover .tip-image img {
+      transform: scale(1.05);
+    }
+
+    .tip-number {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      width: 50px;
+      height: 50px;
+      background: var(--gold);
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .tip-content {
+      padding: 3rem;
+    }
+
+    .tip-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--deep-navy);
+      margin-bottom: 1rem;
+    }
+
+    .tip-content p {
+      color: #5a6577;
+      font-size: 1.05rem;
+    }
+
+    .icon-badge {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--sage), var(--sky));
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .banner-section {
+      background: linear-gradient(135deg, var(--deep-navy) 0%, #2d3a4f 100%);
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920') center/cover;
+      opacity: 0.2;
+    }
+
+    .banner-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: white;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .banner-section p {
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      position: relative;
+    }
+
+    .visual-checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .check-item {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .check-item img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .check-item h4 {
+      font-size: 1.1rem;
+      color: var(--deep-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .check-item p {
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+
+    .quote-block {
+      background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%);
+      border-left: 5px solid var(--gold);
+      padding: 2.5rem 3rem;
+      margin: 4rem auto;
+      max-width: 800px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--deep-navy);
+    }
+
+    .footer {
+      background: var(--deep-navy);
+      color: rgba(255,255,255,0.8);
+      padding: 3rem 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .tip-card {
+        grid-template-columns: 1fr;
+      }
+      .tip-card:nth-child(even) .tip-image { order: 1; }
+      .tip-card:nth-child(even) .tip-content { order: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="sun-graphic"></div>
+      <h1>Fresh Start</h1>
+      <p class="tagline">Ahmed Al Sadik — Morning Rituals for a Vibrant Day</p>
+    </div>
+  </header>
+
+  <section class="intro">
+    <p>How you begin your morning sets the tone for everything that follows. These simple practices will help you wake up energized, clear-headed, and ready to make the most of your day.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">7 Habits for a Refreshing Morning</h2>
+    <div class="tips-grid">
+      <article class="tip-card">
+        <div class="tip-image">
+          <span class="tip-number">1</span>
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800" alt="Woman doing morning yoga stretch">
+        </div>
+        <div class="tip-content">
+          <div class="icon-badge">☀️</div>
+          <h3>Wake with the Light</h3>
+          <p>Natural sunlight helps reset your circadian rhythm and boosts serotonin. Open your curtains as soon as you wake, or step outside for 5–10 minutes. Avoid screens for the first 30 minutes.</p>
+        </div>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-image">
+          <span class="tip-number">2</span>
+          <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=800" alt="Glass of water">
+        </div>
+        <div class="tip-content">
+          <div class="icon-badge">💧</div>
+          <h3>Hydrate First</h3>
+          <p>Your body loses water overnight. Drink a full glass of water—or warm lemon water—before coffee. Hydration jump-starts your metabolism and clears brain fog.</p>
+        </div>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-image">
+          <span class="tip-number">3</span>
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800" alt="Person doing morning exercise">
+        </div>
+        <div class="tip-content">
+          <div class="icon-badge">🏃</div>
+          <h3>Move Your Body</h3>
+          <p>Even 10–15 minutes of movement—stretching, walking, yoga, or a quick workout—increases energy, focus, and mood for hours. Find what feels good and make it a habit.</p>
+        </div>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-image">
+          <span class="tip-number">4</span>
+          <img src="https://images.unsplash.com/photo-1494597564530-871f2b93ac55?w=800" alt="Healthy breakfast bowl">
+        </div>
+        <div class="tip-content">
+          <div class="icon-badge">🥣</div>
+          <h3>Nourish with Protein</h3>
+          <p>A balanced breakfast with protein, fiber, and healthy fats stabilizes blood sugar and keeps you sharp until lunch. Think eggs, oats, yogurt, or smoothies with greens.</p>
+        </div>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-image">
+          <span class="tip-number">5</span>
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800" alt="Person meditating">
+        </div>
+        <div class="tip-content">
+          <div class="icon-badge">🧘</div>
+          <h3>Take a Mindful Pause</h3>
+          <p>Five minutes of meditation, deep breathing, or journaling quiets the mind and sets intention. It reduces stress and helps you respond instead of react to the day ahead.</p>
+        </div>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-image">
+          <span class="tip-number">6</span>
+          <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800" alt="Person taking a cold shower">
+        </div>
+        <div class="tip-content">
+          <div class="icon-badge">🚿</div>
+          <h3>Cool Down Your Shower</h3>
+          <p>End your shower with 30–60 seconds of cold water. It boosts circulation, reduces inflammation, and increases alertness. Start with a few seconds and build up.</p>
+        </div>
+      </article>
+
+      <article class="tip-card">
+        <div class="tip-image">
+          <span class="tip-number">7</span>
+          <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800" alt="Person planning their day">
+        </div>
+        <div class="tip-content">
+          <div class="icon-badge">📋</div>
+          <h3>Set Your Top 3</h3>
+          <p>Identify the three most important tasks for the day. Prioritizing early prevents overwhelm and helps you focus on what truly matters.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <blockquote class="quote-block">
+    "The first hour of the morning is the rudder of the day." — Henry Ward Beecher
+  </blockquote>
+
+  <section class="visual-checklist">
+    <div class="check-item">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600" alt="Coffee and breakfast">
+      <h4>Morning Brew</h4>
+      <p>Enjoy your coffee mindfully—after hydrating first</p>
+    </div>
+    <div class="check-item">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Outdoor morning view">
+      <h4>Fresh Air</h4>
+      <p>Step outside for a few breaths of morning air</p>
+    </div>
+    <div class="check-item">
+      <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=600" alt="Gratitude journal">
+      <h4>Gratitude</h4>
+      <p>Note one thing you're grateful for each morning</p>
+    </div>
+  </section>
+
+  <section class="banner-section">
+    <h2>Your Day Starts Here</h2>
+    <p>Small, consistent morning habits compound into lasting energy, clarity, and wellbeing. Choose one or two to start—then build from there.</p>
+  </section>
+
+  <footer class="footer">
+    <p>Start fresh. Stay energized. Make today count.</p>
+  </footer>
+</body>
+</html>
